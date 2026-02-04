@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Quản lý danh sách tên trong thư viện</h1>
+    <script>
+        let returnBook= [];
+        let quantityBook = +prompt("Bạn muốn trả bao nhiêu cuốn sách ?");
+        for (let i = 0; i < quantityBook; i++) {
+            let bookName = prompt(`Nhập tên cuốn sách thứ ${i+1}:`);
+            returnBook.push(bookName);
+        }
+        console.log("Tổng số sách đã được trả là:",quantityBook);
+        console.log("Danh sách sách đã được trả:");
+        
+        
+        for (let i = 0; i < quantityBook; i++) {
+            console.log(`${i+1}. ${returnBook[i]}`);
+            
+            
+        }
+    </script>
+</body>
+</html>

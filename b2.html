@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Quản lý danh sách sách quá hạn trả</h1>
+    <script>
+        let lateReturnBook = [];
+        let todayLateBook = +prompt("Hôm nay có bao nhiêu cuốn sách bị trả muộn");
+
+        for (let i = 0; i < todayLateBook; i++) {
+            let nameBook = prompt(`Nhập tên cuốn sách bị trả muộn thứ ${i+1}:`);
+            lateReturnBook.push(nameBook);
+            
+        }
+
+        console.log("Tổng số sách bị trả muộn:",todayLateBook);
+        console.log("Danh sách sách bị trả muộn:");
+
+        let lengthBook=0;
+        for (let i = 0; i < todayLateBook; i++) {
+            console.log(`${i+1}.${lateReturnBook[i]}`);
+            
+            if (lateReturnBook[i].length>=20) {
+                lengthBook++;
+            }
+        }
+
+        console.log("Số lượng sách có tên dài hơn 20 ký tự:",lengthBook);
+        
+
+
+        
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Quản lý danh sách sách cần sửa chữa / loại bỏ</h1>
+<script>
+let booksId = [];
+let booksName = [];
+let bookStatus = [];
+
+let quantityBook = +prompt("Có bao nhiêu cuốn sách cần kiểm tra tình trạng hôm nay?");
+
+for (let i = 0; i < quantityBook; i++) {
+    let bookId, bookName, statusEntry;
+
+    while (true) {
+        bookId = prompt("Nhập mã sách");
+        if (!bookId || bookId.trim() === "") {
+            alert("Mã sách không được để trống");
+            continue;
+        }
+
+        bookName = prompt("Nhập tên sách");
+        if (!bookName || bookName.trim() === "") {
+            alert("Tên sách không được để trống");
+            continue;
+        }
+
+        statusEntry = +prompt(`Nhập tình trạng ban đầu (1–3):
+1 → Hỏng nhẹ
+2 → Hỏng nặng
+3 → Cần sửa gấp`);
+
+        if (isNaN(statusEntry) || statusEntry < 1 || statusEntry > 3) {
+            alert("Vui lòng nhập số 1-3");
+            continue;
+        }
+
+        if (statusEntry === 1) bookStatus.push("Hỏng nhẹ");
+        else if (statusEntry === 2) bookStatus.push("Hỏng nặng");
+        else bookStatus.push("Cần sửa gấp");
+
+        break;
+    }
+
+    booksId.push(bookId);
+    booksName.push(bookName);
+}
+
+let finishBook = 0;
+let deleteBook = 0;
+
+let choice;
+while (choice !== 0) {
+    choice = +prompt(`
+----------- CHẾ ĐỘ CHỈNH SỬA ----------
+1. Sửa tình trạng một cuốn sách
+2. Loại bỏ (xóa) một cuốn sách
+0. Kết thúc và in báo cáo
+`);
+
+    switch (choice) {
+        case 1:
+            let findBookId = prompt("Nhập mã sách cần chỉnh sửa");
+            let indexEdit = booksId.indexOf(findBookId);
+
+            if (indexEdit !== -1) {
+                alert("Đã tìm thấy sách");
+
+                let newStatusBook = +prompt(`
+                Nhập tình trạng mới:
+                    1. Hỏng nhẹ
+                    2. Hỏng nặng
+                    3. Cần sửa gấp
+                    4. Đã sửa xong
+                    5. Loại bỏ`);
+
+                if (newStatusBook === 1) bookStatus[indexEdit] = "Hỏng nhẹ";
+                else if (newStatusBook === 2) bookStatus[indexEdit] = "Hỏng nặng";
+                else if (newStatusBook === 3) bookStatus[indexEdit] = "Cần sửa gấp";
+                else if (newStatusBook === 4) {
+                    bookStatus[indexEdit] = "Đã sửa xong";
+                    finishBook++;
+                }
+                else if (newStatusBook === 5) {
+                    booksId.splice(indexEdit, 1);
+                    booksName.splice(indexEdit, 1);
+                    bookStatus.splice(indexEdit, 1);
+                    deleteBook++;
+                    quantityBook--;
+                }
+            } else {
+                alert("Không tìm thấy mã sách");
+            }
+            break;
+
+        case 2:
+            let deleteBookId = prompt("Nhập mã sách cần xóa");
+            let indexDelete = booksId.indexOf(deleteBookId);
+
+            if (indexDelete !== -1) {
+                booksId.splice(indexDelete, 1);
+                booksName.splice(indexDelete, 1);
+                bookStatus.splice(indexDelete, 1);
+                deleteBook++;
+                quantityBook--;
+                alert("Đã xóa sách khỏi danh sách");
+            } else {
+                alert("Không tìm thấy mã sách");
+            }
+            break;
+
+        case 0:
+            alert(`
+                Tổng số sách còn lại: ${booksId.length}
+                Số sách đã sửa xong: ${finishBook}
+                Số sách đã loại bỏ: ${deleteBook}
+
+                Danh sách còn lại:
+${booksId.map((id, i) => `${id} - ${booksName[i]} - ${bookStatus[i]}`).join("\n")}
+`);
+            break;
+
+        default:
+            alert("Lựa chọn không hợp lệ");
+    }
+}
+</script>
+
+</body>
+</html>
